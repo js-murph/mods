@@ -1,0 +1,10 @@
+sequences.merge {
+    tink_basestats.overwrite { dialog LEGACY_8 get npc_reward }
+    tink_inbreeding.overwrite { dialog LEGACY_9 get npc_reward }
+    tink_sexuality.overwrite { dialog LEGACY_10 get npc_reward }
+    tink_tags.overwrite { dialog LEGACY_11 get npc_reward }
+    tink_aggression.overwrite { dialog LEGACY_12 get npc_reward }
+    tink_relationships.overwrite { dialog LEGACY_13 get npc_reward }
+    tink_max_intro.overwrite { dialog LEGACY_14 get npc_reward }
+    tink_legacy_final { dialog LEGACY_15 get npc_reward }
+}

@@ -1,0 +1,14 @@
+// Keep the original reward IDs and flags for save compatibility. Order matters:
+// the ninth finite reward must come before the infinite coin reward.
+Tink.overwrite {
+    tink_prettybow { favor 1 gift_item TinksBow reward_text "FAVOR_TINK_BOW" }
+    tink_basestats { favor 10 set_savefile_flag catinfo_unlock_basestats reward_text "LEGACY_8" }
+    tink_inbreeding { favor 10 set_savefile_flag catinfo_unlock_inbreeding reward_text "LEGACY_9" }
+    tink_sexuality { favor 10 set_savefile_flag catinfo_unlock_sexuality reward_text "LEGACY_10" }
+    tink_tags { favor 10 set_savefile_flag catinfo_unlock_tags reward_text "LEGACY_11" }
+    tink_aggression { favor 10 set_savefile_flag catinfo_unlock_aggression reward_text "LEGACY_12" }
+    tink_relationships { favor 10 set_savefile_flag catinfo_unlock_relationships reward_text "LEGACY_13" }
+    tink_max_intro { favor 10 reward_text "LEGACY_14" }
+    tink_legacy_final { favor 10 reward_text "LEGACY_15" level_display max }
+    tink_max_repeating { favor 10 coins 25 repeat infinite reward_text "FAVOR_TINK_MAX" level_display max }
+}
