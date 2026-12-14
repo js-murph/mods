@@ -1,12 +1,9 @@
 // Steam 25143593, Windows x64. Only the adjacent saved stat arrays are used.
-typedef struct {
-    int base[7], permanent[7], injury[7];
-} Stats;
+#include "legacy.h"
 
-extern const unsigned char *session;
 extern double roll(double range);
 
-static int ceiling(void) {
+int ceiling(void) {
     if (!session) return 7;
     const unsigned char *progress = *(const unsigned char *const *)(session + 0x5a8);
     if (!progress) return 7;
@@ -19,18 +16,25 @@ static int ceiling(void) {
     return claims >= 9 ? 15 : 6 + (int)claims;
 }
 
+// Signed percentage chance of moving one point after parent selection.
+double inheritance(const Stats *a, const Stats *b, int i, int value, int cap) {
+    double mean = (a->permanent[i] + b->permanent[i]) * 0.5
+                + (a->injury[i] + b->injury[i]) * 0.25;
+    if (mean > 0 && value < cap) {
+        double chance = mean * (value < 7 ? 12.5 : 17 - value);
+        return chance > 100 ? 100 : chance;
+    }
+    if (mean < 0 && value > 3) return mean < -20 ? -100 : mean * 5;
+    return 0;
+}
+
 void breed(Stats *kitten, const Stats *a, const Stats *b) {
     int cap = ceiling();
     for (int i = 0; i < 7; ++i) {
         int value = kitten->base[i];
-        double mean = (a->permanent[i] + b->permanent[i]) * 0.5
-                    + (a->injury[i] + b->injury[i]) * 0.25;
-        if (mean > 0 && value < cap) {
-            double rate = value < 7 ? 12.5 : 17 - value;
-            if (roll(100) < mean * rate) ++value;
-        } else if (mean < 0 && value > 3) {
-            if (roll(100) < -mean * 5) --value;
-        }
+        double chance = inheritance(a, b, i, value, cap);
+        if (chance > 0 && roll(100) < chance) ++value;
+        if (chance < 0 && roll(100) < -chance) --value;
         kitten->base[i] = value < 3 ? 3 : value > cap ? cap : value;
     }
 }
