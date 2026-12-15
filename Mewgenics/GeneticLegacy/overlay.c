@@ -6,6 +6,7 @@ typedef unsigned char *Object;
 #define PTR(obj, offset) FIELD(Object, obj, offset)
 extern uint64_t generation;
 extern void house_tick(Object manager);
+extern bool is_kitten(Object data);
 extern void chooser_tick(Object chooser);
 extern int (*swap_buffers)(void *dc);
 
@@ -14,7 +15,7 @@ typedef struct {
     char name[32];
     int age, sex, stat[STATS], total;
     double odds[STATS], potential;
-    bool retired;
+    bool kitten, retired;
 } Cat;
 
 static void copy_name(char name[32], Object data) {
@@ -44,6 +45,7 @@ static void insert_cat(Object data) {
     copy_name(cat.name, data);
     cat.sex = FIELD(int, data, 0x5c);
     cat.age = FIELD(int, session, 0x580) - FIELD(int, data, 0xc38);
+    cat.kitten = is_kitten(data);
     cat.retired = data[0xbf8] & 2;
     Stats *stats = (Stats *)(data + 0x6f0);
     for (int i = 0; i < STATS; ++i) {
@@ -202,7 +204,8 @@ static void roster(void) {
         if (i%2) rect(25, top, 1230, 56, stripe);
         if (over(25, top, 1230, 56)) rect(25, top, 1230, 56, 0xffe4a0);
         text(54, top+15, cat->name, ink);
-        if (cat->retired) text(30, top+15, "R", muted);
+        if (cat->kitten) text(30, top+(cat->retired ? 2 : 15), "K", green);
+        if (cat->retired) text(30, top+(cat->kitten ? 27 : 15), "R", muted);
         center(239, top+15, cat->sex == 0 ? "M" : cat->sex == 1 ? "F" : "-", muted);
         number(293, top+15, cat->age, ink);
         for (int j = 0; j < STATS; ++j) {
@@ -220,7 +223,7 @@ static void roster(void) {
         decimal(1180, top+(bonus ? 2 : 15), 100*cat->total+bonus, false, false, ink);
         if (bonus) decimal(1180, top+27, bonus, false, true, bonus > 0 ? green : 0xa94133);
     }
-    text(44, foot+11, "R  Retired     /     % chance to gain or lose one point", paper);
+    text(44, foot+11, "K  Kitten   /   R  Retired   /   % chance to gain or lose 1 pt", paper);
     if (count > PAGE) {
         number(748, 617, page+1, paper);
         center(788, 617, "/", gold);

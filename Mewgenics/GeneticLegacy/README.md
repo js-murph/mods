@@ -21,7 +21,8 @@ Click **Roster** or press H at home. **Potential** ranks residents by expected
 kitten stat total with a hypothetical identical mate. Compare it with **Base**
 to see the expected change. Signed percentages show the chance to gain or
 lose one point under Tink’s current ceiling. A real mate changes these odds.
-Gold marks the highest score before rounding. R means retired.
+Gold marks the highest score before rounding. K means kitten, including
+permanent kittens. R means retired.
 
 Page with Next/Prev, the wheel or arrow keys. Close with H, Escape, right
 click or Close. On Deck use mouse controls or map H. Names use Latin-1.

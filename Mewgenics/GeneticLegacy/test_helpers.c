@@ -8,6 +8,8 @@ uint64_t generation;
 const unsigned char glyphs[256] = {0};
 void house_tick(Object manager) { (void)manager; }
 void chooser_tick(Object chooser) { (void)chooser; }
+static Object kitten;
+bool is_kitten(Object data) { return data == kitten; }
 
 static void check_collars(void) {
     unsigned char chooser[0xd8] = {0}, party[2][0xc58] = {0};
@@ -83,6 +85,7 @@ static void check_house(void) {
     data[12][0x7ac] = 1;           // dead
     objects[11][0x88] = 0;         // inactive
     data[10][0xbf8] = 2;           // retired
+    kitten = data[9];
     FIELD(Stats, data[0], 0x6f0).permanent[STR] = 25;
     unsigned char progress[0x150] = {0};
     PTR(session, 0x5a8) = progress;
@@ -90,6 +93,7 @@ static void check_house(void) {
     opened = true;
     update_house(manager);
     assert(count == 11 && cats[0].retired);
+    assert(!cats[0].kitten && cats[1].kitten && !cats[1].retired);
     assert(cap == 15 && cats[9].odds[STR] == 100);
     assert(cats[9].potential == cats[10].potential);
     for (int i = 0; i < 9; ++i) assert(cats[i].total == 42-i);
@@ -103,8 +107,11 @@ static void check_house(void) {
     assert(cats[0].total == 41 && cats[0].potential == 4217.5);
     assert(cats[0].odds[CON] == -2.5 && cats[0].odds[CHA] == 0);
     assert(cats[1].retired && cats[1].potential == 4200);
+    assert(cats[0].kitten && !cats[1].kitten);
+    kitten = NULL;
     PTR(session, 0x5a8) = NULL;
     update_house(manager);
+    assert(!cats[0].kitten);
     assert(cap == 7 && cats[0].odds[SPD] == 0 && cats[0].odds[STR] == 0);
     assert(cats[0].potential == 3697.5);
     turn(1);

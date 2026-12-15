@@ -1,5 +1,6 @@
 /* Steam 25143593: game component updates, SDL3 exports and GDI import. */
 house_tick = 0x1fe940;
+is_kitten = 0xd3130;
 chooser_tick = 0x13fa20;
 session = 0x13dac30;
 generation = 0x13dac38;
